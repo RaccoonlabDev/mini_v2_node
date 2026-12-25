@@ -34,6 +34,11 @@ add_executable(${EXECUTABLE}
     ${startupFile}
 )
 
+# The flash driver counts pages from the end of physical flash.
+if(DEFINED BOARD_FLASH_SIZE_KB)
+    target_compile_definitions(${EXECUTABLE} PRIVATE BOARD_FLASH_SIZE_KB=${BOARD_FLASH_SIZE_KB})
+endif()
+
 target_include_directories(${EXECUTABLE} PRIVATE
     ${BUILD_SRC_DIR}
     ${APPLICATION_HEADERS}
