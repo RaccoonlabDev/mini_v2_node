@@ -128,7 +128,7 @@ void DronecanModule::init() {
         .hw_version_minor = HW_VERSION_MINOR,
     };
 
-    int8_t res = uavcanInitApplication(params_api, platform_api, &app_info);
+    int16_t res = uavcanInitApplication(params_api, platform_api, &app_info);
 
     set_health(res >= 0 ? Status::OK : Status::FATAL_MALFANCTION);
     set_mode(Mode::STANDBY);
